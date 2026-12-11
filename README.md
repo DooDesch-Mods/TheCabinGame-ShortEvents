@@ -8,7 +8,7 @@ Reduces balloon and train tasks by about one third. Original difficulty and play
 
 ## Installation
 
-Requires UE4SS `v3.0.1-1164-g5e627997`, installed separately. Target game version: Steam build `25553694` (Unreal 5.5).
+Requires UE4SS `v3.0.1-1164-g5e627997` or later (tested with `v4.0.0`), installed separately. Target game version: Steam build `26649725` (Unreal 5.5).
 
 1. Close the game and install UE4SS.
 2. Copy the archive's `Mods/CabinShortEvents` folder into `the_cabin_game/Binaries/Win64/ue4ss/Mods`.

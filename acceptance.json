@@ -1,8 +1,8 @@
 {
-  "accepted": true,
-  "payload_sha256": "711800c65b71b97177cd0a9c6b6fdb9e5187c9e04afb56640f240b07e8ff12d9",
-  "game_build": "25553694",
-  "ue4ss": "v3.0.1-1164-g5e627997",
+  "accepted": false,
+  "payload_sha256": "1c5cbbd21f340e981f69bf383a05b0102f71cdf466ab77beb8c48dd83d88ca2a",
+  "game_build": "26649725",
+  "ue4ss": "v4.0.0",
   "checks": {
     "gameplay": {
       "passed": true,
@@ -28,5 +28,6 @@
       "passed": true,
       "evidence": "_drafts/nexus-rollout/short-acceptance-candidate/evidence-candidate.json - Exact frozen Short-only plus Diagnostic, two native original-event runs, both roles and clean exits."
     }
-  }
+  },
+  "current_scope": "Steam build 26649725: EC_RedBalloons overlay rebuilt from the updated game asset (Cellar_BP PumpkinBall reference). tests/ingame_overlay_load.py loads both overlay classes with UE4SS v4.0.0. Release play test of reduced goals on this build pending."
 }
