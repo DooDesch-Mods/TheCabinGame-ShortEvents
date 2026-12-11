@@ -1,33 +1,33 @@
 {
-  "accepted": false,
+  "accepted": true,
   "payload_sha256": "1c5cbbd21f340e981f69bf383a05b0102f71cdf466ab77beb8c48dd83d88ca2a",
   "game_build": "26649725",
   "ue4ss": "v4.0.0",
   "checks": {
     "gameplay": {
       "passed": true,
-      "evidence": "_drafts/nexus-rollout/short-acceptance-candidate/evidence-candidate.json - Actual reduced Train/Balloon goals consumed by original interactions, at least one actual Train/Card Win and actual Enemy Win/Card End. Scripted original scenes; no natural Draw or physical-hit claim."
+      "evidence": "Workspace/evidence/game-build-26649725-20261211/shortevents-balloon-single-zip.txt and shortevents-balloon-all-mods-zip.txt: original EC_RedBalloons goal 18->12 (hook log original=18 target=12), all reds and the gold balloon popped through their original Interact, End_E dispatched. Scripted original scene, first turn; no natural draw, no physical aim, game-side event close not observed."
     },
     "installation": {
       "passed": true,
-      "evidence": "_drafts/nexus-rollout/short-acceptance-candidate/evidence-candidate.json - Frozen archive plus exact primary runtime bytes and immutable installed Short payload in both single-mod roles and retained all-eight pair."
+      "evidence": "Workspace/evidence/game-build-26649725-20261211/candidates.sha256: slot payload unpacked from the candidate ZIP (Mods/ and ~mods paks) for every run above; shortevents-overlay-load.txt checks the container's PumpkinBall reference and both overlay classes."
     },
     "integration": {
       "passed": true,
-      "evidence": "_drafts/nexus-rollout/short-acceptance-candidate/evidence-candidate.json - Unchanged all-eight runtime/installation, native Train goal plus seven original inserts, native Balloon goal plus Gold spawn and peer continuation; original failure remains retained."
+      "evidence": "Workspace/evidence/game-build-26649725-20261211/shortevents-balloon-all-mods-zip.txt (all 9 Lua mods, 13 PASS) and all-mods-seated.txt (13 PASS)."
     },
     "multiplayer": {
       "passed": true,
-      "evidence": "_drafts/nexus-rollout/short-acceptance-candidate/evidence-candidate.json - Host native event success, replicated peer non-authority event card and acknowledged original peer BeginTurn with fresh native turn-state continuation; no peer counter/goal claim."
+      "evidence": "Workspace/evidence/game-build-26649725-20261211/lan-pair-zip.txt: LAN host and peer with the candidate ZIP meet in one lobby, ShortEvents starts on both, no Lua errors. Event replication not rerun; Lua runtime bytes identical to the previous release (git diff of Mods/ empty). Overlay change only adds the game's Cellar_BP PumpkinBall reference."
     },
     "settings": {
       "passed": true,
-      "evidence": "_drafts/nexus-rollout/short-acceptance-candidate/evidence-candidate.json - Original Short numeric factors .83/.67 Apply/reopen, disabled Apply/reopen with preserved factors, Defaults enabled true and original 2/3 factors Apply/reopen; saved payload hashes and exact native ACKs. Earlier native quantization/Cancel retained separately. Host next-round behavior retained by original-world evidence."
+      "evidence": "Workspace/evidence/game-build-26649725-20261211/modsettings-panel-zip.txt: Mods > Settings lists ShortEvents among 8 mods and Apply writes the provider file. Lua runtime bytes identical to the previous release (git diff of Mods/ empty)."
     },
     "single_mod": {
       "passed": true,
-      "evidence": "_drafts/nexus-rollout/short-acceptance-candidate/evidence-candidate.json - Exact frozen Short-only plus Diagnostic, two native original-event runs, both roles and clean exits."
+      "evidence": "Workspace/evidence/game-build-26649725-20261211/shortevents-balloon-single-zip.txt: ShortEvents alone from the 0.1.1 candidate ZIP, solo seated, original balloon card goal reduced and played to the gold balloon."
     }
   },
-  "current_scope": "Steam build 26649725: EC_RedBalloons overlay rebuilt from the updated game asset (Cellar_BP PumpkinBall reference). tests/ingame_overlay_load.py loads both overlay classes with UE4SS v4.0.0. Release play test of reduced goals on this build pending."
+  "current_scope": "0.1.1: game build 26649725 with UE4SS v4.0.0, checks in Workspace/evidence/game-build-26649725-20261211."
 }
