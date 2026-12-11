@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- The red balloons event keeps the game's Halloween pumpkin from Steam build `26649725`.
+- Tested with UE4SS `v4.0.0`.
+
 ## 0.1.0 - pending
 
 ### Added
