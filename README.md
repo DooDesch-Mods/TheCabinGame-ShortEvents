@@ -12,7 +12,7 @@ Requires UE4SS `v3.0.1-1164-g5e627997` or later (tested with `v4.0.0`), installe
 
 1. Close the game and install UE4SS.
 2. Copy the archive's `Mods/CabinShortEvents` folder into `the_cabin_game/Binaries/Win64/ue4ss/Mods`.
-3. Copy the archive's `the_cabin_game/Content/Paks/~mods` files into the same path in your game folder. Keep `CabinShortEvents_P.pak`, `CabinShortEvents_P.utoc` and `CabinShortEvents_P.ucas` together.
+3. Copy the three files from the archive's `the_cabin_game/Content/Paks/~mods` folder (`CabinShortEvents_P.pak`, `CabinShortEvents_P.utoc`, `CabinShortEvents_P.ucas`) into `the_cabin_game/Content/Paks/~mods` in your game folder. Create the `~mods` folder if it does not exist. These files do not go into `ue4ss/Mods`; without them the mod does not work.
 
 ## Settings
 

@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Documentation
+
+- Clarify that the `.pak`, `.utoc` and `.ucas` files go into `Content/Paks/~mods`, not `ue4ss/Mods`.
+
 ## 0.1.1 - 2026-12-11
 
 ### Fixed
