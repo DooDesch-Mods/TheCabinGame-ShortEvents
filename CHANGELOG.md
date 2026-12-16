@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.3 - 2026-12-16
+
+### Fixed
+
+- The red balloons event keeps the game's own changes from the Christmas update (Steam build `27421279`), including its handling of players who disconnect during the event.
+
 ## 0.1.2 - 2026-12-14
 
 ### Documentation
