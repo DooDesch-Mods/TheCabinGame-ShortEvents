@@ -1,33 +1,67 @@
 {
   "accepted": true,
-  "payload_sha256": "1c5cbbd21f340e981f69bf383a05b0102f71cdf466ab77beb8c48dd83d88ca2a",
-  "game_build": "26649725",
+  "payload_sha256": "2e10a5801fb477b283cc5f54b0890fe3a714c2744dc88d4b8d2134bb401c7160",
+  "game_build": "27421279",
   "ue4ss": "v4.0.0",
   "checks": {
-    "gameplay": {
+    "single_mod": {
       "passed": true,
-      "evidence": "Workspace/evidence/game-build-26649725-20261211/shortevents-balloon-single-zip.txt and shortevents-balloon-all-mods-zip.txt: original EC_RedBalloons goal 18->12 (hook log original=18 target=12), all reds and the gold balloon popped through their original Interact, End_E dispatched. Scripted original scene, first turn; no natural draw, no physical aim, game-side event close not observed."
-    },
-    "installation": {
-      "passed": true,
-      "evidence": "Workspace/evidence/game-build-26649725-20261211/candidates.sha256: slot payload unpacked from the candidate ZIP (Mods/ and ~mods paks) for every run above; shortevents-overlay-load.txt checks the container's PumpkinBall reference and both overlay classes."
-    },
-    "integration": {
-      "passed": true,
-      "evidence": "Workspace/evidence/game-build-26649725-20261211/shortevents-balloon-all-mods-zip.txt (all 9 Lua mods, 13 PASS) and all-mods-seated.txt (13 PASS)."
-    },
-    "multiplayer": {
-      "passed": true,
-      "evidence": "Workspace/evidence/game-build-26649725-20261211/lan-pair-zip.txt: LAN host and peer with the candidate ZIP meet in one lobby, ShortEvents starts on both, no Lua errors. Event replication not rerun; Lua runtime bytes identical to the previous release (git diff of Mods/ empty). Overlay change only adds the game's Cellar_BP PumpkinBall reference."
+      "evidence": "Workspace/evidence/game-build-27421279-20261216/shortevents-overlay-load.txt: ShortEvents alone on build 27421279; balloons and train classes load with CabinShortEventGoal, the new disconnect events are present, PumpkinBall reference kept; 8 PASS."
     },
     "settings": {
       "passed": true,
-      "evidence": "Workspace/evidence/game-build-26649725-20261211/modsettings-panel-zip.txt: Mods > Settings lists ShortEvents among 8 mods and Apply writes the provider file. Lua runtime bytes identical to the previous release (git diff of Mods/ empty)."
+      "evidence": "Workspace/evidence/game-build-27421279-20261216/shortevents-balloon-all-mods.txt: default goal factor applied (original 21, target 14). Lua runtime bytes identical to the previous release (git diff origin/main -- Mods empty); only the overlay changed."
     },
-    "single_mod": {
+    "gameplay": {
       "passed": true,
-      "evidence": "Workspace/evidence/game-build-26649725-20261211/shortevents-balloon-single-zip.txt: ShortEvents alone from the 0.1.1 candidate ZIP, solo seated, original balloon card goal reduced and played to the gold balloon."
+      "evidence": "Workspace/evidence/game-build-27421279-20261216/shortevents-balloon-all-mods.txt: original EC_RedBalloons goal 21->14, all reds and the gold balloon popped through their original Interact, End_E dispatched; 13 PASS. Scripted original scene, no natural draw."
+    },
+    "multiplayer": {
+      "passed": true,
+      "evidence": "Workspace/evidence/game-build-27421279-20261216/lan-pair-zip.txt: LAN host and peer with the candidate ZIPs meet in one lobby, ShortEvents starts on both, no Lua errors. Event replication not rerun. Lua runtime bytes identical to the previous release (git diff origin/main -- Mods empty); only the overlay changed."
+    },
+    "integration": {
+      "passed": true,
+      "evidence": "Workspace/evidence/game-build-27421279-20261216/shortevents-balloon-all-mods.txt (all 9 Lua mods, 13 PASS) and all-mods-seated.txt (13 PASS, all-mods-log-errors.txt empty)."
+    },
+    "installation": {
+      "passed": true,
+      "evidence": "Workspace/evidence/game-build-27421279-20261216/candidates.sha256 and zip-payload-check.txt: slot payload unpacked from the candidate ZIP (Mods/ and ~mods paks); all three overlay companions byte-identical to the repository."
     }
   },
-  "current_scope": "0.1.1: game build 26649725 with UE4SS v4.0.0, checks in Workspace/evidence/game-build-26649725-20261211."
+  "current_scope": "0.1.3: balloon overlay rebuilt for the Christmas update, game build 27421279; checks in Workspace/evidence/game-build-27421279-20261216",
+  "previous_acceptance": {
+    "accepted": true,
+    "payload_sha256": "1c5cbbd21f340e981f69bf383a05b0102f71cdf466ab77beb8c48dd83d88ca2a",
+    "game_build": "26649725",
+    "ue4ss": "v4.0.0",
+    "checks": {
+      "gameplay": {
+        "passed": true,
+        "evidence": "Workspace/evidence/game-build-26649725-20261211/shortevents-balloon-single-zip.txt and shortevents-balloon-all-mods-zip.txt: original EC_RedBalloons goal 18->12 (hook log original=18 target=12), all reds and the gold balloon popped through their original Interact, End_E dispatched. Scripted original scene, first turn; no natural draw, no physical aim, game-side event close not observed."
+      },
+      "installation": {
+        "passed": true,
+        "evidence": "Workspace/evidence/game-build-26649725-20261211/candidates.sha256: slot payload unpacked from the candidate ZIP (Mods/ and ~mods paks) for every run above; shortevents-overlay-load.txt checks the container's PumpkinBall reference and both overlay classes."
+      },
+      "integration": {
+        "passed": true,
+        "evidence": "Workspace/evidence/game-build-26649725-20261211/shortevents-balloon-all-mods-zip.txt (all 9 Lua mods, 13 PASS) and all-mods-seated.txt (13 PASS)."
+      },
+      "multiplayer": {
+        "passed": true,
+        "evidence": "Workspace/evidence/game-build-26649725-20261211/lan-pair-zip.txt: LAN host and peer with the candidate ZIP meet in one lobby, ShortEvents starts on both, no Lua errors. Event replication not rerun; Lua runtime bytes identical to the previous release (git diff of Mods/ empty). Overlay change only adds the game's Cellar_BP PumpkinBall reference."
+      },
+      "settings": {
+        "passed": true,
+        "evidence": "Workspace/evidence/game-build-26649725-20261211/modsettings-panel-zip.txt: Mods > Settings lists ShortEvents among 8 mods and Apply writes the provider file. Lua runtime bytes identical to the previous release (git diff of Mods/ empty)."
+      },
+      "single_mod": {
+        "passed": true,
+        "evidence": "Workspace/evidence/game-build-26649725-20261211/shortevents-balloon-single-zip.txt: ShortEvents alone from the 0.1.1 candidate ZIP, solo seated, original balloon card goal reduced and played to the gold balloon."
+      }
+    },
+    "current_scope": "0.1.1: game build 26649725 with UE4SS v4.0.0, checks in Workspace/evidence/game-build-26649725-20261211.",
+    "previous_acceptance": "git history of acceptance.json"
+  }
 }
