@@ -1,0 +1,19 @@
+{
+  "game_build": "27421279",
+  "source_extraction": "Workspace/research/small-mods/source-27421279/receipt-EC_RedBalloons.json",
+  "asset_diff": "Workspace/research/fastturns-27421279/asset-diff.json#EC_RedBalloons",
+  "balloon_functions_added_by_game": [
+    "PlayerDisconnected_E",
+    "PlayerQuit_ED_Event",
+    "UnbindDisconnect_E"
+  ],
+  "gold_goal_comparison_offset": 16333,
+  "bytecode_relocations": 12,
+  "train_overlay": "AIPawn_ToyTrain unchanged by the game; same pair as 0.1.2",
+  "original_roundtrip_identical": true,
+  "files": {
+    "CabinShortEvents_P.pak": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "CabinShortEvents_P.ucas": "cd264aff109063427ab5398763865e1d1fad5cb7ef3656227873e3a904459353",
+    "CabinShortEvents_P.utoc": "9d033ebf9d0621af61086da0565ffdc720d534c7c0b9d63550c59496fa1fb092"
+  }
+}

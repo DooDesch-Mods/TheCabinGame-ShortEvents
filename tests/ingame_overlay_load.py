@@ -6,13 +6,15 @@ components, so the overlay does not roll back a game update.
 
 EC_RedBalloons references Cellar_BP's PumpkinBall component since game build 26649725; an overlay cloned
 from an older build lacks that reference. Cellar_BP is loaded at the menu anyway, so the reference is read
-from the committed container instead of the running game.
+from the committed container instead of the running game. Game build 27421279 added the disconnect events
+listed in BUILD_FUNCTIONS; the overlay class must carry them as well.
 """
 import argparse
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[4]
+# The workspace root holds Workspace/tools/cabin; found by walking up so worktree checkouts work too.
+ROOT = next(p for p in Path(__file__).resolve().parents if (p / "Workspace/tools/cabin/check.py").exists())
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "Workspace/tools/cabin"))
 from check import Run  # noqa: E402
@@ -21,6 +23,13 @@ CLASSES = {
     "balloons": "/Game/CabinGameContent/BoardGameStuff/Cards/EventCards/EC_RedBalloons.EC_RedBalloons_C",
     "train": "/Game/Cursed_Doll/AI_Stuff/ToyTrain/AIPawn_ToyTrain.AIPawn_ToyTrain_C",
 }
+
+# EC_RedBalloons functions that game build 27421279 added.
+BUILD_FUNCTIONS = ["PlayerDisconnected_E", "PlayerQuit_ED_Event", "UnbindDisconnect_E"]
+
+def lua_list(names):
+    return "{" + ",".join('"%s"' % n for n in names) + "}"
+
 
 LOAD = """
 local path=%r
@@ -54,6 +63,9 @@ def main():
         state = run.g.lua(LOAD % path)
         run.check("%s: class loads" % name, state.get("loaded") is True, state)
         run.check("%s: CabinShortEventGoal present" % name, state.get("goal") is True, state)
+    build = run.g.lua("local o={} for _,n in ipairs(%s) do local f=StaticFindObject(%r..':'..n) o[n]=f~=nil and f:IsValid() end return o"
+                      % (lua_list(BUILD_FUNCTIONS), CLASSES["balloons"]))
+    run.check("balloons: build 27421279 disconnect events present", isinstance(build, dict) and all(build.values()) and len(build) == 3, build)
     run.check("game still answers", run.g.lua("return 1") == 1)
     run.check("no Lua errors", not run.g.errors(), run.g.errors()[:3])
     return run.finish(keep=args.keep)

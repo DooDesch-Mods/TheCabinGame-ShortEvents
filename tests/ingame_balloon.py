@@ -13,7 +13,8 @@ import sys
 import time
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[4]
+# The workspace root holds Workspace/tools/cabin; found by walking up so worktree checkouts work too.
+ROOT = next(p for p in Path(__file__).resolve().parents if (p / "Workspace/tools/cabin/check.py").exists())
 sys.path.insert(0, str(ROOT / "Workspace/tools/cabin"))
 from check import Run  # noqa: E402
 
