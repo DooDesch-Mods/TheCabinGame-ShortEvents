@@ -27,3 +27,5 @@ Rejoin integration requires its matching layout/host-settings adapter and author
 [![DooDesch Mods on Discord](https://mods.doodesch.de/img/card.png)](https://mods.doodesch.de)
 
 Join the DooDesch Mods Discord: update pings, polls on what comes next, and playtests of new mods.
+
+Thank you to everyone who has endorsed Short Events. I really appreciate it.
